@@ -48,6 +48,26 @@ img {
   transition: 0.4s ease;
 }
 
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wobble {
+  from {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+  to {
+    transform: rotate(2deg) translateY(2px);
+  }
+}
+
 ul,
 ol {
   margin: 0;
@@ -120,6 +140,50 @@ li {
 .logo img {
   width: 230px;
   height: auto;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f8fff9, #dff5e2);
+  color: var(--secondary-color);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(55, 168, 71, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand-link:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(55, 168, 71, 0.25);
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--secondary-color);
+  color: #fff;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-text strong {
+  font-size: 1.1rem;
+  color: #1f5f2d;
+}
+
+.brand-text span {
+  font-size: 0.95rem;
+  color: #2f5f36;
 }
 
 .head-search form {
@@ -197,13 +261,39 @@ section {
   padding-top: 50px;
 }
 
+.hero-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+
 .header-main-text h1 {
   font-size: 3.6rem;
   font-weight: 700;
-  color: #fff; /* bright text color */
+  color: #fff;
   margin: 10px 0;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 0, 0, 0.3); /* strong shadow for depth */
-  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5); /* optional outline for clarity */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 0, 0, 0.3);
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.header-main-text h1 .letter {
+  display: inline-block;
+  animation: popIn 0.45s ease both;
+}
+
+.header-main-text h1.hovered .letter {
+  animation: wobble 0.35s ease-in-out infinite alternate;
+}
+
+.header-main-text h1.active {
+  transform: scale(1.02);
 }
 
 .nav-btn a {
@@ -212,6 +302,12 @@ section {
   border-radius: 30px;
   background: var(--secondary-color);
   color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-btn a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* lets style  */
